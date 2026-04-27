@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Formular Mesaj</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fdfdfd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            width: 450px;
+            background: white;
+            padding: 40px;
+            border-radius: 30px; /* Margini foarte rotunjite ca în imagine */
+            border: 2px solid #007bff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        /* Stil pentru etichetele Nume și Mesaj */
+        label {
+            display: block;
+            color: #007bff;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid #add8e6; /* Albastru deschis pentru border */
+            box-sizing: border-box;
+            font-size: 15px;
+            outline: none;
+        }
+
+        /* Culoarea textului de tip placeholder */
+        input::placeholder, textarea::placeholder {
+            color: #888;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* Notificarea de succes */
+        #notif {
+            display: none; /* Ascuns implicit */
+            color: #28a745;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Trimite un mesaj</h2>
+
+    <label for="nume">Nume:</label>
+    <input type="text" id="nume" placeholder="Cum te numești?">
+
+    <label for="mesaj">Mesaj:</label>
+    <textarea id="mesaj" rows="4" placeholder="Scrie aici mesajul tău..."></textarea>
+
+    <button onclick="trimite()">Trimite spre aprobare</button>
+
+    <p id="notif">✓ Mesajul a fost trimis!</p>
+</div>
+
+<script>
+    const SCRIPT_URL = 'PASTE_LINKUL_TAU_AICI';
+
+    function trimite() {
+        const n = document.getElementById('nume').value;
+        const m = document.getElementById('mesaj').value;
+
+        if(!n || !m) {
+            alert("Te rugăm să completezi ambele câmpuri!");
+            return;
+        }
+
+        // 1. Trimitem datele către server
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({nume: n, mesaj: m})
+        });
+
+        // 2. Simulăm așteptarea de 2 secunde înainte de a afișa succesul
+        setTimeout(() => {
+            document.getElementById('notif').style.display = 'block';
+            
+            // Opțional: curățăm câmpurile
+            document.getElementById('nume').value = '';
+            document.getElementById('mesaj').value = '';
+        }, 2000); // 2000 milisecunde = 2 secunde
+    }
+</script>
+
+</body>
+</html>
